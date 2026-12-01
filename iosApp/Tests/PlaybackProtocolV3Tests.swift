@@ -266,9 +266,24 @@ final class PlaybackProtocolV3Tests: XCTestCase {
         XCTAssertEqual(row.nativeSelectable, true)
         XCTAssertEqual(row.embeddedStreamIndex, 3, "the published index outranks the URL's")
 
+        // The current server fixture publishes stream_index for embedded rows.
+        let current = try PlaybackV3FixtureTestSupport.v2Plan(original).subtitle.inventory
+        XCTAssertEqual(current.map(\.streamIndex), [nil, 0, 1, 2, nil])
+        XCTAssertEqual(current.map(\.embeddedStreamIndex), [nil, 0, 1, 2, nil])
+
         // A server without the fields still names each embedded stream on its
         // sidecar URL; external, downloaded and URL-less rows name none.
-        let older = try PlaybackV3FixtureTestSupport.v2Plan(original).subtitle.inventory
+        var legacyPlan = original
+        var legacySubtitle = try XCTUnwrap(legacyPlan["subtitle"] as? [String: Any])
+        var legacyInventory = try XCTUnwrap(legacySubtitle["inventory"] as? [[String: Any]])
+        for index in legacyInventory.indices {
+            legacyInventory[index].removeValue(forKey: "stream_index")
+            legacyInventory[index].removeValue(forKey: "container_track_id")
+            legacyInventory[index].removeValue(forKey: "native_selectable")
+        }
+        legacySubtitle["inventory"] = legacyInventory
+        legacyPlan["subtitle"] = legacySubtitle
+        let older = try PlaybackV3FixtureTestSupport.v2Plan(legacyPlan).subtitle.inventory
         XCTAssertNil(older[1].streamIndex)
         XCTAssertNil(older[1].containerTrackId)
         XCTAssertNil(older[1].nativeSelectable)
@@ -1299,14 +1314,14 @@ final class PlaybackProtocolV3Tests: XCTestCase {
         XCTAssertEqual(sessionId, "11111111-1111-4111-8111-111111111111")
         XCTAssertFalse(plan.planAttemptKey.isEmpty)
         XCTAssertEqual(plan.source.durationSeconds, 7_200)
-        XCTAssertEqual(plan.availableQualities.map(\.label), ["original"])
+        XCTAssertEqual(plan.availableQualities.map(\.label), [])
         XCTAssertEqual(plan.subtitle.inventory.map(\.combinedIndex), [0, 1, 2, 3, 4])
         XCTAssertEqual(plan.subtitle.inventory[3].delivery, "burn_in_only")
         XCTAssertNil(plan.subtitle.inventory[3].url)
         let qualityOptions = ApplePlaybackQuality.playbackOptions(
             serverQualities: plan.availableQualities
         )
-        // The fixture's lone "original" entry is not shown; Auto plays it.
+        // The fixture publishes no transcode ladder; Auto plays the source.
         XCTAssertEqual(qualityOptions.map(\.id), ["auto"])
 
         let session = ApplePlaybackV3PlanAdapter.playbackSession(
