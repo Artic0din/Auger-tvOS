@@ -46,6 +46,17 @@ final class DiagnosticsAttributeRegistryParityTests: XCTestCase {
             "play_method": .string,
             "reason": .string,
             "position_ms": .integer,
+            "first_frame_ms": .integer,
+            "stall_count": .integer,
+            "stall_total_ms": .integer,
+            "rebuffer_count": .integer,
+            "rebuffer_total_ms": .integer,
+            "rebuffer_max_ms": .integer,
+            "bitrate_change_count": .integer,
+            "plan_change_count": .integer,
+            "error_count": .integer,
+            "failure_code": .string,
+            "session_ms": .integer,
         ])
         XCTAssertEqual(canonical[.focus], [
             "target": .string,
@@ -67,6 +78,7 @@ final class DiagnosticsAttributeRegistryParityTests: XCTestCase {
             "outcome": .string,
             "reason": .string,
             "launch_type": .string,
+            "resident_mb": .integer,
         ])
         XCTAssertEqual(canonical[.crash], [
             "fingerprint": .string,
@@ -198,8 +210,15 @@ final class DiagnosticsAttributeRegistryParityTests: XCTestCase {
         }
 
         XCTAssertEqual(withheld, [
-            .playback: ["session_id", "play_method", "reason", "position_ms"],
+            .playback: [
+                "session_id", "play_method", "reason", "position_ms",
+                "first_frame_ms", "stall_count", "stall_total_ms",
+                "rebuffer_count", "rebuffer_total_ms", "rebuffer_max_ms",
+                "bitrate_change_count", "plan_change_count",
+                "error_count", "failure_code", "session_ms",
+            ],
             .network: ["attempt"],
+            .lifecycle: ["resident_mb"],
         ])
 
         // Called out on its own so the failure names the consequence rather than

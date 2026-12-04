@@ -67,6 +67,8 @@ extension SettingKey {
             return 27
         case .uiAppLanguage:
             return 28
+        case .playbackConnectionPath:
+            return 31
         case .catalogMetadataLanguage, .downloadsDefaultQuality, .downloadsKeepWatched,
              .downloadsWifiOnly, .navShowAudiobooks, .playbackAudioLanguage,
              .playbackAutoPlayNext, .playbackAutoPlayNextPreview, .playbackAutoSkipCredits,
