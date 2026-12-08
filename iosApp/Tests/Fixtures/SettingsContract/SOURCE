@@ -1,6 +1,6 @@
 repository=https://github.com/Silo-Server/silo-server
 path=contracts/settings/v1
-manifest_revision=31
+manifest_revision=32
 fixture_version=1
 
 Both files are byte-identical copies of the server's canonical settings
@@ -14,15 +14,17 @@ vendored manifest's revision, and the generated SettingKey.revision stop
 agreeing, which is the whole point of carrying the pair rather than the
 fixture alone.
 
-conformance.json commit=1580f1fb804147a73f991c9615cf8cc32a9a8fab
-manifest.json    commit=1580f1fb804147a73f991c9615cf8cc32a9a8fab
-copied from      commit=1580f1fb804147a73f991c9615cf8cc32a9a8fab
-generated with   commit=1580f1fb804147a73f991c9615cf8cc32a9a8fab (cmd/settingsgen -lang swift)
+conformance.json commit=76be4b251dd1aefd8ab53bdf354ab7e761d0e96b
+manifest.json    commit=76be4b251dd1aefd8ab53bdf354ab7e761d0e96b
+copied from      commit=76be4b251dd1aefd8ab53bdf354ab7e761d0e96b
+generated with   commit=76be4b251dd1aefd8ab53bdf354ab7e761d0e96b (cmd/settingsgen -lang swift)
 
-Revision 31 adds playback.connection_path (client-local enum: automatic or
-direct_only, default automatic). Revision 28 added ui.app_language (nullable
-language_tag, profile and profile_device scopes, null follows the device) and
-the advisory app_languages option set. Revision 27 added
+Revision 32 adds playback.subtitle_brightness (remote object with per-dynamic-range
+sdr, hdr, and dolbyVision brightness percentages, profile and profile_device scopes,
+default 100 for each range). Revision 31 added playback.connection_path (client-local
+enum: automatic or direct_only, default automatic). Revision 28 added ui.app_language
+(nullable language_tag, profile and profile_device scopes, null follows the device)
+and the advisory app_languages option set. Revision 27 added
 watch_party.guest_control_policy, which the Apple apps don't read yet. This copy
 also carries playback.show_marker_source and playback.show_marker_confidence.
 
@@ -39,4 +41,4 @@ contract rather than by a hand-copied table.
 
 Android vendors the same pair at
 shared/src/commonTest/resources/settings/v1/ in silo-android; the two SOURCE
-notes are meant to stay in step. This copy is revision 31.
+notes are meant to stay in step. This copy is revision 32.
