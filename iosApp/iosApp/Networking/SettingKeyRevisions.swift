@@ -69,6 +69,8 @@ extension SettingKey {
             return 28
         case .playbackConnectionPath:
             return 31
+        case .playbackSubtitleBrightness:
+            return 32
         case .catalogMetadataLanguage, .downloadsDefaultQuality, .downloadsKeepWatched,
              .downloadsWifiOnly, .navShowAudiobooks, .playbackAudioLanguage,
              .playbackAutoPlayNext, .playbackAutoPlayNextPreview, .playbackAutoSkipCredits,
