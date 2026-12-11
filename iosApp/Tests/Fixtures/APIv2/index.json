@@ -1182,7 +1182,7 @@
       "response_headers": {
         "Cache-Control": "private, no-cache",
         "Content-Type": "application/json",
-        "ETag": "\"2926f95f749872122ec674143e41c217fc8d24f60d43c3907ac6fa5c567c4204\""
+        "ETag": "W/\"2926f95f749872122ec674143e41c217fc8d24f60d43c3907ac6fa5c567c4204\""
       },
       "response_media_type": "application/json",
       "schema": "#/components/schemas/ThemeSongsCapability",
