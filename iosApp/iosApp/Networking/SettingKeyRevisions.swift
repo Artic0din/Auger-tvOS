@@ -71,6 +71,10 @@ extension SettingKey {
             return 31
         case .playbackSubtitleBrightness:
             return 32
+        case .playbackNextUpEnabled:
+            return 33
+        case .uiCardUnstartedEpisodeCounts:
+            return 34
         case .catalogMetadataLanguage, .downloadsDefaultQuality, .downloadsKeepWatched,
              .downloadsWifiOnly, .navShowAudiobooks, .playbackAudioLanguage,
              .playbackAutoPlayNext, .playbackAutoPlayNextPreview, .playbackAutoSkipCredits,
