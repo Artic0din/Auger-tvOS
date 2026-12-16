@@ -1,8 +1,8 @@
 Source: silo-server docs/design/schemas/client-diagnostics/v1
-Server ref: 4ff6fdc2884ea6161170d5d64da7494a9062767b
-Server commit: 4ff6fdc2884ea6161170d5d64da7494a9062767b (2026-12-13)
+Server ref: e03023ed2a479f2cf79477cf8dec9e41bd491c75
+Server commit: e03023ed2a479f2cf79477cf8dec9e41bd491c75 (2026-12-16)
 
-Written by scripts/sync-apiv2-fixtures.sh 4ff6fdc2884ea6161170d5d64da7494a9062767b, which mirrors the server
+Written by scripts/sync-apiv2-fixtures.sh e03023ed2a479f2cf79477cf8dec9e41bd491c75, which mirrors the server
 directory with git show <commit>:<path>. README.md and this SOURCE are the
 only files not copied from the server. Do not hand-edit the rest.
 

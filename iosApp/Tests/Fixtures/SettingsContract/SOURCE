@@ -1,6 +1,6 @@
 repository=https://github.com/Silo-Server/silo-server
 path=contracts/settings/v1
-manifest_revision=34
+manifest_revision=35
 fixture_version=1
 
 Both files are byte-identical copies of the server's canonical settings
@@ -14,12 +14,16 @@ vendored manifest's revision, and the generated SettingKey.revision stop
 agreeing, which is the whole point of carrying the pair rather than the
 fixture alone.
 
-conformance.json commit=4ff6fdc2884ea6161170d5d64da7494a9062767b
-manifest.json    commit=4ff6fdc2884ea6161170d5d64da7494a9062767b
-copied from      commit=4ff6fdc2884ea6161170d5d64da7494a9062767b
-generated with   commit=4ff6fdc2884ea6161170d5d64da7494a9062767b (cmd/settingsgen -lang swift)
+conformance.json commit=e03023ed2a479f2cf79477cf8dec9e41bd491c75
+manifest.json    commit=e03023ed2a479f2cf79477cf8dec9e41bd491c75
+copied from      commit=e03023ed2a479f2cf79477cf8dec9e41bd491c75
+generated with   commit=e03023ed2a479f2cf79477cf8dec9e41bd491c75 (cmd/settingsgen -lang swift)
 
-Revision 34 adds ui.card_unstarted_episode_counts (profile-scoped boolean,
+Revision 35 treats an unset playback.audio_language as the title's original
+language. It marks nav.shortcuts, ui.card_overlays, ui.disabled_library_ids,
+ui.library_order and ui.sidebar_pins as server-local.
+
+Revision 34 added ui.card_unstarted_episode_counts (profile-scoped boolean,
 default false, web only). Revision 33 added playback.next_up_enabled (boolean,
 profile and profile_device scopes, default true), which the Apple apps don't
 read yet. Revision 32 added playback.subtitle_brightness (object of sdr, hdr and dolbyVision
@@ -44,4 +48,4 @@ contract rather than by a hand-copied table.
 
 Android vendors the same pair at
 shared/src/commonTest/resources/settings/v1/ in silo-android; the two SOURCE
-notes are meant to stay in step. This copy is revision 34.
+notes are meant to stay in step. This copy is revision 35.
